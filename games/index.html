@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>游戏大厅 · MY WORLD</title>
+  <meta name="description" content="在 MY WORLD 画一条过山车轨道，闯进漫画世界，或动手拆解一台初代 GAME BOY。">
+  <link rel="icon" type="image/jpeg" href="/my-world-icon.jpg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/my-world-icon.jpg">
+  <style>
+    *{box-sizing:border-box}
+    :root{color-scheme:dark;--mint:#8dd6bf}
+    body{margin:0;background:#101722;color:#f0f4fa;font:16px system-ui,"Microsoft YaHei",sans-serif;min-height:100vh;display:grid;place-items:center}
+    main{width:min(1160px,92%);min-width:0;padding:clamp(24px,5vh,60px) 0}
+    a{color:inherit;text-decoration:none}
+    .back{display:inline-flex;gap:10px;align-items:center;letter-spacing:.16em;font-size:14px;min-height:36px;color:var(--mint);font-weight:650}
+    .back svg{transform:rotate(180deg);width:18px}
+    .back:hover{color:white}
+    header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;margin:12px 0 30px}
+    h1,h2,p{margin:0}
+    h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.04em;line-height:1.25}
+    p{color:#b6c3d4;line-height:1.5}
+    header p{font-size:15px}
+    section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+    .game{display:block;background:#192535;border:1px solid #304052;border-radius:17px;overflow:hidden;transition:transform .18s,border-color .18s}
+    .game img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#192535}
+    .text{position:relative;padding:16px 18px 18px}
+    h2{font-size:clamp(16px,1.45vw,19px);line-height:1.4;margin:0 20px 5px 0}
+    .game p{font-size:14px}
+    .game svg{position:absolute;right:17px;top:19px;width:17px;height:17px;color:var(--mint)}
+    a:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+    @media (hover:hover){.game:hover{transform:translateY(-4px);border-color:var(--mint)}}
+    @media(max-width:980px){
+      section{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+      h2{font-size:18px}
+    }
+    @media(max-width:550px){
+      main{width:93%;padding:20px 0 32px}
+      header{margin:10px 0 20px}
+      header p,.back{font-size:13px}
+      section{gap:12px}
+      .game{border-radius:13px}
+      .text{padding:11px 10px 13px}
+      h2{font-size:clamp(14px,3.9vw,17px);margin:0 0 4px}
+      .game p{font-size:clamp(12px,3.1vw,14px)}
+      .game svg{display:none}
+    }
+    @media(max-width:349px){section{grid-template-columns:1fr}h2{font-size:17px}.game p{font-size:14px}}
+    @media(prefers-reduced-motion:reduce){.game{transition:none}.game:hover{transform:none}}
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="/" aria-label="返回 MY WORLD 首页"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>MY WORLD</a>
+    <header><h1>游戏大厅</h1><p>7 款游戏 · 1 座互动展馆</p></header>
+    <section aria-label="全部作品">
+      <a class="game" href="super-comic-dash.html">
+        <img alt="" width="720" height="405" src="covers/super-comic-dash.jpg">
+        <div class="text"><h2>漫画大冒险</h2><p>美漫跑酷 · 横屏游玩</p><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
+      </a>
+      <a class="game" href="one-line-coaster.html">
+        <img alt="" width="720" height="405" src="covers/one-line-coaster.jpg">
+        <div class="text"><h2>一笔过山车</h2><p>画出轨道，坐上过山车</p><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
+      </a>
+      <a class="game" href="guard-adou.html">
+        <img alt="" width="720" height="405" src="covers/guard-adou.jpg">
+        <div class="text"><h2>汉末守塔：守护阿斗</h2><p>合成字牌，排兵布阵</p><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
+      </a>
+      <a class="game" href="jade-islands.html">
+        <img alt="" width="720" height="405" src="covers/jade-islands.jpg">
+        <div class="text"><h2>翠玉群岛 · 破晓</h2><p>像素生存 · 群岛探险</p><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
+      </a>
+      <a class="game" href="orange-run.html">
+        <img alt="" width="720" height="405" src="covers/orange-run.jpg">
+        <div class="text"><h2>小橘子快跑</h2><p>超级跑酷 · 像素大冒险</p><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
+      </a>
+      <a class="game" href="potato-survivor.html">
+        <img alt="" width="720" height="405" src="covers/potato-survivor.jpg">
+        <div class="text"><h2>土豆幸存者</h2><p>躲开怪潮，守住农场</p><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
+      </a>
+      <a class="game" href="neon-arcade.html">
+        <img alt="" width="720" height="405" src="covers/neon-arcade.jpg">
+        <div class="text"><h2>霓虹电玩城</h2><p>推币、甩钩和街机对战</p><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
+      </a>
+      <a class="game" href="gameboy-museum.html">
+        <img alt="" width="720" height="405" src="covers/gameboy-museum.jpg">
+        <div class="text"><h2>GAME BOY 博物馆</h2><p>拆解初代掌机，试玩卡带</p><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
+      </a>
+    </section>
+  </main>
+</body>
+</html>
