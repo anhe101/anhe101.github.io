@@ -338,6 +338,11 @@
 </div>
 
 <script>
+const mobileSave={
+  getItem(key){try{return window.localStorage.getItem(key)}catch(_){return null}},
+  setItem(key,value){try{window.localStorage.setItem(key,value)}catch(_){}}
+};
+
 "use strict";
 /* ================= 基础 ================= */
 const canvas = document.getElementById('game');
@@ -364,7 +369,7 @@ const MAX_ENEMIES = 85;
 /* ================= 16bit 芯片音乐 ================= */
 const Music = {
   ac: null, timer: null, step: 0, nextT: 0, noiseBuf: null,
-  muted: localStorage.getItem('tudou_mute') === '1',
+  muted: mobileSave.getItem('tudou_mute') === '1',
   /* 32 步旋律（16 分音符，0=休止），C 大调 8-bit 风 */
   MEL: [72,0,76,0, 79,0,76,0, 81,0,79,0, 76,74,76,0,
         72,0,76,0, 79,0,84,0, 83,0,79,0, 81,0,0,0],
@@ -374,6 +379,7 @@ const Music = {
   init() {
     if (this.ac) return;
     const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
     this.ac = new AC();
     this.master = this.ac.createGain();
     this.master.gain.value = 1;
@@ -384,7 +390,8 @@ const Music = {
     for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
   },
   start() {
-    this.init();
+    try { this.init(); } catch (_) { this.ac=null; return; }
+    if (!this.ac) return;
     if (this.ac.state === 'suspended') this.ac.resume();
     if (this.timer) return;
     this.step = 0;
@@ -425,7 +432,7 @@ const Music = {
   },
   toggle() {
     this.muted = !this.muted;
-    localStorage.setItem('tudou_mute', this.muted ? '1' : '0');
+    mobileSave.setItem('tudou_mute', this.muted ? '1' : '0');
     updateMusicBtns();
   },
 };

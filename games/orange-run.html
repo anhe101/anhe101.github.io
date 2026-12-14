@@ -144,6 +144,11 @@
 </div>
 
 <script>
+const mobileSave={
+  getItem(key){try{return window.localStorage.getItem(key)}catch(_){return null}},
+  setItem(key,value){try{window.localStorage.setItem(key,value)}catch(_){}}
+};
+
 (() => {
 'use strict';
 /* ============================================================
@@ -254,7 +259,7 @@ function buildLevel(){
 /* ---------------- 音效系统（WebAudio 合成） ---------------- */
 const Sfx = {
   ctx: null, master: null,
-  muted: localStorage.getItem('parkour_muted') === '1',
+  muted: mobileSave.getItem('parkour_muted') === '1',
   init(){
     if (this.ctx) return;
     try {
@@ -267,7 +272,7 @@ const Sfx = {
   resume(){ if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); },
   setMuted(m){
     this.muted = m;
-    localStorage.setItem('parkour_muted', m ? '1' : '0');
+    mobileSave.setItem('parkour_muted', m ? '1' : '0');
     if (this.master) this.master.gain.value = m ? 0 : 0.5;
   },
   tone(f, dur, type, vol, f2, when){
@@ -407,7 +412,7 @@ let score = 0, coins = 0, lives = START_LIVES, timeLeft = START_TIME;
 let timeAcc = 0, readyT = 0, dieT = 0, winPhase = 0, winT = 0;
 let camX = 0, shakeT = 0, shakeMag = 0, globalT = 0;
 let checkpointOn = false;
-let best = parseInt(localStorage.getItem('parkour_best') || '0', 10);
+let best = parseInt(mobileSave.getItem('parkour_best') || '0', 10);
 
 const player = {
   x: 40, y: 193, w: 12, h: 15, vx: 0, vy: 0,
@@ -1193,7 +1198,7 @@ function showOverlay(id){
 function saveBest(){
   if (score > best){
     best = score;
-    localStorage.setItem('parkour_best', String(best));
+    mobileSave.setItem('parkour_best', String(best));
   }
 }
 function refreshBestLine(){
